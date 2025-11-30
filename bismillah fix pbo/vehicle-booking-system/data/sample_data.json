@@ -1,0 +1,54 @@
+{
+  "vehicles": [
+    {
+      "id": 1,
+      "name": "Toyota Camry",
+      "type": "Sedan",
+      "price": 50
+    },
+    {
+      "id": 2,
+      "name": "Ford Explorer",
+      "type": "SUV",
+      "price": 75
+    },
+    {
+      "id": 3,
+      "name": "Honda Civic",
+      "type": "Sedan",
+      "price": 45
+    },
+    {
+      "id": 4,
+      "name": "Chevrolet Tahoe",
+      "type": "SUV",
+      "price": 80
+    }
+  ],
+  "users": [
+    {
+      "userId": 1,
+      "name": "John Doe",
+      "email": "john.doe@example.com"
+    },
+    {
+      "userId": 2,
+      "name": "Jane Smith",
+      "email": "jane.smith@example.com"
+    }
+  ],
+  "bookings": [
+    {
+      "bookingId": 1,
+      "userId": 1,
+      "vehicleId": 2,
+      "date": "2023-10-01"
+    },
+    {
+      "bookingId": 2,
+      "userId": 2,
+      "vehicleId": 1,
+      "date": "2023-10-02"
+    }
+  ]
+}

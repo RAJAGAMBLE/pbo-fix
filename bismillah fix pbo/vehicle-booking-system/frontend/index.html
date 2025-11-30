@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vehicle Booking System</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <!-- Leaflet CSS: try local vendor files first, then fall back to CDN -->
+  <script>
+    (async function(){
+      const localCss = 'vendor/leaflet/leaflet.css';
+      const cdnCss = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      try{
+        const r = await fetch(localCss, { method: 'GET' });
+        const href = r.ok ? localCss : cdnCss;
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
+      }catch(e){
+        const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = cdnCss; document.head.appendChild(l);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>VBook</h1>
+       <p class="tagline">Cari kendaraan, pesan, dan siap jalan — cepat &amp; mudah</p>
+       <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+         <div id="role-badge" style="font-size:13px;color:var(--muted)"></div>
+         <button id="role-toggle" class="btn btn-primary" style="font-size:12px;padding:6px 8px;">Change Role</button>
+       </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="left-column">
+      <div class="top-panels">
+        <section id="vehicle-list-section" class="panel-left">
+          <div class="panel-box">
+            <h2>Available Vehicles</h2>
+            <div id="vehicles" class="vehicle-grid"></div>
+          </div>
+        </section>
+        <section id="booked-list-section" class="panel-right">
+          <div class="panel-box">
+            <h2>Booked Vehicles</h2>
+            <div id="booked-vehicles" class="vehicle-grid booked-grid"></div>
+          </div>
+        </section>
+      </div>
+      <!-- admin bookings list below both panels -->
+      <div id="admin-bookings-list" class="admin-bookings-list" aria-hidden="true">
+        <div class="panel-box">
+          <h3 style="margin:0 0 8px 0;font-size:15px">Admin — Bookings</h3>
+          <div class="panel-inner">
+            <table style="width:100%;font-size:13px;border-collapse:collapse">
+              <thead><tr style="text-align:left;color:var(--muted)"><th style="padding:6px;">ID</th><th style="padding:6px;">Name</th><th style="padding:6px;">Vehicle</th><th style="padding:6px;">Date</th><th style="padding:6px;">Pickup</th><th style="padding:6px;">Status</th></tr></thead>
+              <tbody id="admin-mini-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- duplicate Booked Vehicles section removed -->
+    </div>
+
+    <aside id="booking-section" class="booking-panel">
+      <h2>Book a Vehicle</h2>
+      <form id="booking-form" class="booking-form">
+        <div class="field">
+          <label for="user-name">Name</label>
+          <input type="text" id="user-name" required placeholder="Your full name"/>
+        </div>
+        <div class="field">
+          <label for="vehicle-id">Vehicle ID</label>
+          <input type="text" id="vehicle-id" required readonly placeholder="Select a vehicle or enter ID"/>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" required/>
+        </div>
+        <div class="field">
+          <label for="time">Time</label>
+          <input type="time" id="time" required/>
+        </div>
+        <div class="field">
+          <label for="pickup-map">Pickup Location</label>
+          <div id="pickup-map" class="map-container"></div>
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
+            <button type="button" id="use-location" class="btn btn-ghost">Use my location</button>
+            <div id="coords" style="font-size:13px;color:var(--muted)">No location selected</div>
+          </div>
+        </div>
+        <input type="hidden" id="lat" name="lat" />
+        <input type="hidden" id="lng" name="lng" />
+        <button type="submit" class="btn-primary">Book Now</button>
+        <div id="booking-msg" class="booking-msg" aria-live="polite"></div>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Admin dashboard removed as requested -->
+
+  <!-- role selector modal (choose admin or customer) -->
+  <div id="role-modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Choose your role</h3>
+      <p style="color:var(--muted)">Enter as a Customer to book vehicles, or as Admin to monitor bookings.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;justify-content:center;">
+        <button id="btn-customer" class="btn-primary">Customer</button>
+        <button id="btn-admin" class="btn">Admin</button>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Vehicle Booking System</p>
+    </div>
+  </footer>
+
+  <!-- confirmation modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" aria-label="Close">×</button>
+      <h3>Booking Confirmed</h3>
+      <p id="modal-body"></p>
+      <button id="modal-ok" class="btn-primary">OK</button>
+    </div>
+  </div>
+
+  <!-- Try loading local Leaflet JS first, then CDN, then app script -->
+  <script>
+    (function(){
+      const localJs = 'vendor/leaflet/leaflet.js';
+      const cdnJs = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      fetch(localJs, { method: 'GET' }).then(r => {
+        const s = document.createElement('script');
+        s.src = r.ok ? localJs : cdnJs;
+        s.onload = function(){};
+        document.body.appendChild(s);
+      }).catch(()=>{
+        const s = document.createElement('script'); s.src = cdnJs; document.body.appendChild(s);
+      });
+    })();
+  </script>
+  <!-- load the app script (non-module) -->
+  <script src="scripts/app.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

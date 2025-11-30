@@ -1,0 +1,128 @@
+:root{
+  --bg:#f6f8fa;--card:#fff;--accent:#1e88e5;--muted:#6b7280;--shadow:0 6px 18px rgba(32,33,36,0.08);--radius:12px;
+}
+*{box-sizing:border-box}body{font-family:"Segoe UI",Roboto,Arial,sans-serif;margin:0;background:linear-gradient(180deg,#f6f8fa,#ffffff);color:#111827}
+.container{width:92%;max-width:1100px;margin:18px auto}
+.site-header{background:linear-gradient(90deg,#0f172a,#1e293b);color:#fff;padding:22px 0;text-align:center}
+.header-inner{display:flex;flex-direction:column;align-items:center;gap:6px}
+.site-header h1{margin:0;font-size:24px}
+.tagline{margin:0;color:rgba(255,255,255,0.8);font-size:14px}
+/* center the main content by using fixed column widths and centering the grid */
+main{display:grid;grid-template-columns:700px 320px;gap:56px;margin-top:20px;justify-content:center}
+
+/* Admin-specific layout: when admin role is active, make main single-column
+  so left column (which contains available + booked panels) is centered on page
+  and the booking panel on the right (book form) is hidden by JS. */
+body.role-admin main{grid-template-columns:700px;}
+
+/* Slightly reduce gap between internal panels for admin to keep things compact */
+body.role-admin .top-panels{gap:40px}
+@media(max-width:880px){main{grid-template-columns:1fr 1fr}#booking-section{order:2}}
+@media(max-width:720px){main{grid-template-columns:1fr}#booking-section{order:2}}
+.vehicle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+
+/* admin mini panel to the right of available vehicles */
+.top-panels{display:flex;gap:56px;align-items:flex-start;margin-bottom:32px}
+/* left/right panel sizing: make left wider and right narrower so the right
+  column sits more to the right (not stretched vertically). */
+.panel-left{flex:0 0 62%;min-width:320px}
+.panel-right{flex:0 0 34%;min-width:280px}
+.admin-bookings-list{width:100%;max-width:700px;margin:0 auto 32px}
+:root{
+  --bg:#f6f8fa;--card:#fff;--accent:#1e88e5;--muted:#6b7280;--shadow:0 6px 18px rgba(32,33,36,0.08);--radius:12px;
+}
+*{box-sizing:border-box}body{font-family:"Segoe UI",Roboto,Arial,sans-serif;margin:0;background:linear-gradient(180deg,#f6f8fa,#ffffff);color:#111827}
+.container{width:92%;max-width:1100px;margin:18px auto}
+.site-header{background:linear-gradient(90deg,#0f172a,#1e293b);color:#fff;padding:22px 0;text-align:center}
+.header-inner{display:flex;flex-direction:column;align-items:center;gap:6px}
+.site-header h1{margin:0;font-size:24px}
+.tagline{margin:0;color:rgba(255,255,255,0.8);font-size:14px}
+/* center the main content by using fixed column widths and centering the grid */
+/* left column width matches panel-left + internal gap + panel-right (340 + 56 + 240 = 636) */
+main{display:grid;grid-template-columns:636px 320px;gap:56px;margin-top:20px;justify-content:center}
+
+/* Admin-specific layout: when admin role is active, make main single-column
+  so left column (which contains available + booked panels) is centered on page
+  and the booking panel on the right (book form) is hidden by JS. */
+body.role-admin main{grid-template-columns:636px;}
+
+/* Slightly reduce gap between internal panels for admin to keep things compact */
+body.role-admin .top-panels{gap:40px}
+@media(max-width:880px){main{grid-template-columns:1fr 1fr}#booking-section{order:2}}
+@media(max-width:720px){main{grid-template-columns:1fr}#booking-section{order:2}}
+.vehicle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+
+/* admin mini panel to the right of available vehicles */
+.top-panels{display:flex;gap:56px;align-items:flex-start;margin-bottom:32px;justify-content:center}
+/* left/right panel sizing: make left wider and right narrower so the right
+  column sits more to the right (not stretched vertically). */
+.panel-left{flex:0 0 340px;min-width:320px}
+.panel-right{flex:0 0 240px;min-width:240px}
+.admin-bookings-list{width:100%;max-width:700px;margin:0 auto 32px;display:none !important}
+.admin-bookings-list table{width:100%}
+/* show admin bookings only when body has role-admin */
+body.role-admin .admin-bookings-list{display:block !important}
+.admin-bookings-list table td,.admin-bookings-list table th{padding:6px;border-bottom:1px solid #f1f5f9}
+.admin-bookings-list h3{margin-bottom:6px}
+
+.left-column{display:flex;flex-direction:column;gap:24px}
+.booked-grid{display:grid;grid-template-columns:1fr;gap:12px;opacity:0.95}
+
+.map-container{height:200px;border-radius:8px;overflow:hidden;border:1px solid #e6e9ef;margin-top:6px}
+.booked-card .vehicle-info h3{font-size:14px}
+.vehicle-card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s;border:1px solid rgba(15,23,42,0.04);width:100%;max-width:100%}
+.vehicle-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,24,40,0.08)}
+.vehicle-media{height:120px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#e6f0ff,#f3f9ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+.vehicle-info{display:flex;flex-direction:column;gap:4px}
+.vehicle-info h3{margin:0;font-size:16px}
+.vehicle-meta{font-size:13px;color:var(--muted)}
+.card-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+.btn-primary{background:var(--accent);color:white;box-shadow:0 6px 18px rgba(30,136,229,0.18)}
+.btn-ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--muted)}
+#role-toggle{padding:6px 8px;font-size:12px;border-radius:8px}
+.booking-panel{position:sticky;top:20px;background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);height:max-content}
+.panel-box{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);box-sizing:border-box}
+.panel-right .panel-box{width:100%}
+.panel-box{position:relative;z-index:1}
+.booking-panel{position:sticky;top:20px;background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);height:max-content;z-index:0}
+.panel-box h2,.panel-box h3{margin-top:0;margin-bottom:12px}
+.panel-box .vehicle-grid{margin:0}
+
+.panel-inner{overflow:auto;max-height:360px}
+.panel-right{padding-left:12px;margin-right:0}
+.panel-box .vehicle-grid{padding-left:6px;padding-right:6px}
+.panel-box h2{font-size:15px}
+.booked-grid .vehicle-card{margin:0}
+.btn-danger{background:#e53935;color:white;box-shadow:0 6px 18px rgba(229,57,53,0.12)}
+.booking-form .field{margin-bottom:10px}
+.booking-form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.booking-form input[type="text"],.booking-form input[type="date"],.booking-form input[type="time"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;background:#fff}
+.booking-msg{margin-top:10px;font-size:14px;color:green}
+.site-footer{margin-top:34px;padding:18px 0;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);z-index:60}
+.modal.hidden{display:none}
+.hidden{display:none}
+.modal-content{background:var(--card);padding:18px;border-radius:10px;width:90%;max-width:420px;box-shadow:var(--shadow);position:relative}
+.modal-close{position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:22px;cursor:pointer}
+
+@media(max-width:1100px){
+  .panel-right{margin-right:0}
+}
+.booked-grid .vehicle-card,.vehicle-grid .vehicle-card{width:100%}
+@media(max-width:740px){
+  .vehicle-grid .vehicle-card,.booked-grid .vehicle-card{flex:0 0 100%}
+}
+
+/* three columns on wide screens */
+.vehicle-grid .vehicle-card,.booked-grid .vehicle-card{flex:0 0 calc(33.333% - 12px);box-sizing:border-box}
+
+/* responsive: two columns on medium screens, one column on small screens */
+@media (max-width:1100px){
+  .vehicle-grid .vehicle-card,.booked-grid .vehicle-card{flex:0 0 calc(50% - 9px)}
+}
+@media (max-width:740px){
+  .vehicle-grid .vehicle-card,.booked-grid .vehicle-card{flex:0 0 100%}
+}
+
+.panel-box h2,.panel-box h3{margin-top:0;margin-bottom:12px;text-align:center;font-size:16px;font-weight:700}
